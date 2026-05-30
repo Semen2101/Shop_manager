@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Замовлення</h1>
+
+<form method="POST">
+
+    <select name="user_id">
+
+        {% for user in users %}
+            <option value="{{ user.id }}">
+                {{ user.name }}
+            </option>
+        {% endfor %}
+
+    </select>
+
+    <select name="product_id">
+
+        {% for product in products %}
+            <option value="{{ product.id }}">
+                {{ product.name }}
+            </option>
+        {% endfor %}
+
+    </select>
+
+    <input type="number"
+           name="quantity"
+           placeholder="Кількість"
+           required>
+
+    <button type="submit" name="action" value="add">Додати</button>
+    <button type="submit" name="action" value="delete">Видалити</button>
+</form>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Користувач</th>
+        <th>Товар</th>
+        <th>Кількість</th>
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.id }}</td>
+        <td>{{ order.user_name }}</td>
+        <td>{{ order.product_name }}</td>
+        <td>{{ order.quantity }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

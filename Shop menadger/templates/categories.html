@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Категорії</h1>
+
+<form method="POST">
+    <input type="text" name="title"
+           placeholder="Назва категорії" required>
+
+    <button type="submit" name="action" value="add">Додати</button>
+    <button type="submit" name="action" value="delete">Видалити</button>
+</form>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Назва</th>
+    </tr>
+
+    {% for category in categories %}
+    <tr>
+        <td>{{ category.id }}</td>
+        <td>{{ category.title }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

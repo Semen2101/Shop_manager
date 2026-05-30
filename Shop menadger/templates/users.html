@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Користувачі</h1>
+
+<form method="POST">
+    <input type="text" name="name" placeholder="Ім'я" required>
+    <input type="email" name="email" placeholder="Email">
+
+    <button type="submit" name="action" value="add">Додати</button>
+    <button type="submit" name="action" value="delete">Видалити</button>
+</form>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Ім'я</th>
+        <th>Email</th>
+    </tr>
+
+    {% for user in users1 %}
+    <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

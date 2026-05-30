@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Товари</h1>
+<form method="POST">
+    <input type="text"
+           name="name"
+           placeholder="Назва товару"
+           required>
+    <input type="number"
+           step="0.01"
+           name="price"
+           placeholder="Ціна">
+    <select name="category_id">
+        {% for category in categories %}
+            <option value="{{ category.id }}">
+                {{ category.title }}
+            </option>
+        {% endfor %}
+    </select>
+    <button type="submit" name="action" value="add">Додати</button>
+    <button type="submit" name="action" value="delete">Видалити</button>
+</form>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Назва</th>
+        <th>Ціна</th>
+        <th>Категорія</th>
+    </tr>
+    {% for product in products %}
+    <tr>
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.price }}</td>
+        <td>{{ product.category }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
